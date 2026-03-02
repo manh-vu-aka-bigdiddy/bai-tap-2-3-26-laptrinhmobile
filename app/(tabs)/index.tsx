@@ -1,98 +1,143 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import { StyleSheet, FlatList, Text, View, DevSettings } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {Ionicons, FontAwesome} from "@expo/vector-icons";
+import { HeaderTitle } from "@react-navigation/elements";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+type NotificationItem = {
+  id: string;
+  title: string;
+  description: string;
+  time: string;
+  type: "task" | "customer";
+};
 
-export default function HomeScreen() {
+const DATA: NotificationItem[] = [
+  {
+    id: "1",
+    title: "Bước 1 Xác định nhu cầu khách hàng",
+    description: "Vũ Văn Hoàng sắp đến hạn lúc 01/08/2020 9:00",
+    time: "20/08/2020, 06:00",
+    type: "task",
+  },
+  {
+    id: "2",
+    title: "Bạn có khách hàng mới!",
+    description: "Chúc mừng bạn, bạn có khách hàng mới.",
+    time: "20/08/2020, 06:00",
+    type: "customer",
+  },
+  {
+    id: "3",
+    title: "Công việc đã quá hạn",
+    description: "Bạn có 17 công việc bị quá hạn.",
+    time: "20/08/2020, 06:00",
+    type: "task",
+  },
+
+  {
+    id: "4",
+    title: "khách hàng được chia sẻ bị trùng",
+    description: "Rất tiếc khách hàng được chia sẻ đã tồn tại trên hệ thống Vui lòng chia sẻ khách hàng ",
+    time: "20/08/2020, 06:00",
+    type: "customer",
+  },
+
+  {
+    id:"5",
+    title: "Công việc sắp đến hạn trong hôm nay",
+    description: "Bạn có 17 công việc sắp đến hạn trong hôm nay",
+    time:"20/08/2020, 06: 00",
+    type: "task",
+  },
+
+  {
+    id:"6",
+    title:"công việc đã quá hạn",
+    description:"Bạn có 17 công việc bị quá hạn.Hãy kiểm tra và lên kế hoạch hoàn thiện công việc ",
+    time:"20/08/2020, 06:00",
+    type:"task",
+  },
+];
+
+const Item = ({ item }: { item: NotificationItem }) => (
+  <View style={styles.card}>
+    <View style={styles.iconWrapper}>
+      {item.type === "task" ? (
+        <Ionicons name="checkmark" size={18} color="#fff" />
+      ) : (
+        <FontAwesome name="users" size={16} color="#fff" />
+      )}
+    </View>
+
+    <View style={{ flex: 1 }}>
+      <Text style={styles.title}>{item.title}</Text>
+      <Text style={styles.description}>{item.description}</Text>
+      <Text style={styles.time}>{item.time}</Text>
+    </View>
+  </View>
+);
+
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Thông báo</Text>
+      </View>
+      <FlatList
+        data={DATA}
+        renderItem={({ item }) => <Item item={item} />}
+        keyExtractor={(item) => item.id}
+      />
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#f2f2f2",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  card: {
+    flexDirection: "row",
+    padding: 15,
+    backgroundColor: "#fff",
+    borderBottomWidth: 1,
+    borderColor: "#ddd",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  header: {
+    padding: 15,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    borderBottomWidth: 1,
+    borderColor: "#ddd",
+  },
+  headerTitle: {
+    fontSize:18,
+    fontWeight:"bold",
+  },
+  iconWrapper: {
+    width: 40,
+    height: 40,
+    backgroundColor: "#518ae4",
+    borderRadius: 20,
+    marginRight: 10,
+    justifyContent:"center",
+    alignItems: "center",
+  },
+  textContainer: {
+    flex: 1,
+  },
+  title: {
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+  description: {
+    color: "#555",
+    marginVertical: 4,
+  },
+  time: {
+    fontSize: 12,
+    color: "#888",
   },
 });
